@@ -1,6 +1,6 @@
 ## Overview
 
-This wiki documents the design, responsibilities, technologies, and best practices for the Product Page. Four groups are collaborating:
+This wiki documents the design, responsibilities, technologies, and best practices for the Product Page. Four groups are currently on this repository collaborating:
 
 - **Class 2 Group 1:** AI-Powered Recommendations/Bundling
 - **Class 2 Group 2:** Basic Product Information and Specifications
