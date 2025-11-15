@@ -12,9 +12,9 @@ This wiki documents the design, responsibilities, technologies, and best practic
 | Group | Section                                | Description                                          |
 |-------|----------------------------------------|------------------------------------------------------|
 | 1     | Recommendations/Bundling (AI)          | Suggest products and create bundles                  |
-| 2     | Basic Product Info & Specs             | Product exposition (Name, price, images, technical details, etc), Action Buttons (Add to wishlist, Chat with Buyer, Proceed to Buy)               |
+| 2     | Basic Product Info & Specs             | Product exposition (name, price, images, technical details, etc), Action buttons (Add to wishlist, Chat with buyer, Proceed to buy)               |
 | 3     | Edit Page & Customization              | Sellers' product page edit action, Product personalization section |
-| 4     | Product Listing/Browsing               | Listing of products and Browsing filters             |
+| 4     | Product Listing/Browsing               | Listing of products, Filters             |
 
 ---
 
@@ -58,5 +58,5 @@ This wiki documents the design, responsibilities, technologies, and best practic
   ```
 - **Starting the Web App**
   ```
-  npm run dev:web
+  npm run dev
   ```
