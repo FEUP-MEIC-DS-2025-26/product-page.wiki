@@ -1,5 +1,3 @@
-# Product Page Wiki
-
 ## Overview
 
 This wiki documents the design, responsibilities, technologies, and best practices for the Product Page. Four groups are collaborating:
