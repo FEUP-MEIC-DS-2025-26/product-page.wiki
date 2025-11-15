@@ -12,9 +12,9 @@ This wiki documents the design, responsibilities, technologies, and best practic
 | Group | Section                                | Description                                          |
 |-------|----------------------------------------|------------------------------------------------------|
 | 1     | Recommendations/Bundling (AI)          | Suggest products, create bundles, personalization    |
-| 2     | Basic Product Info & Specs             | Name, price, images, technical details, ratings      |
-| 3     | Edit Page & Customization              | Users/admins edit products, configure custom options |
-| 4     | Product Listing/Browsing               | Browsing filters, sorting, pagination, category view |
+| 2     | Basic Product Info & Specs             | Name, price, images, technical details               |
+| 3     | Edit Page & Customization              | Sellers edit product page, buyers configure custom options |
+| 4     | Product Listing/Browsing               | Listing of products and Browsing filters             |
 
 ---
 
