@@ -2,10 +2,10 @@
 
 This wiki documents the design, responsibilities, technologies, and best practices for the Product Page. Four groups are collaborating:
 
-- **Group 1:** AI-Powered Recommendations/Bundling
-- **Group 2:** Basic Product Information and Specifications
-- **Group 3:** Edit Product Page & Product Customization
-- **Group 4:** Product Listing and Browsing
+- **Class 2 Group 1:** AI-Powered Recommendations/Bundling
+- **Class 2 Group 2:** Basic Product Information and Specifications
+- **Class 2 Group 3:** Edit Product Page & Product Customization
+- **Class 2 Group 4:** Product Listing and Browsing
 
 ## Team Section Responsibilities
 
