@@ -283,7 +283,7 @@ npx prisma migrate dev
 
 ---
 
-# Sprint 1 Retrospective:
+# Sprint 1 Retrospective
 
 During this sprint, we achieved several positive outcomes: Jumpseller became fully operational, we successfully migrated the frontend to React, built pipelines, carried out tests, and completed the deployment.
 
