@@ -219,7 +219,7 @@ JUMPSELLER_TOKEN= _(request jumpseller token to head teacher)_
 JUMPSELLER_SHOP_URL=made-in-portugal.jumpseller.com
 PORT=3002
 ```
-
+And then run:
 ```bash
 cd apps/mips_backend
 pnpm install
