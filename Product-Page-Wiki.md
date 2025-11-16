@@ -149,80 +149,103 @@ PRs must include label: **architecture-update**.
 
 # Development Guide
 
-This guide covers setup, compilation, running, and testing.
+This guide covers how to run the project in **development** and how to prepare it for a **production-like environment**.
 
-## 1. Install Dependencies
+## Development (Local)
+
+### 1. Start PostgreSQL (local dev)
+
+Run a local PostgreSQL instance in Docker:
 
 ```bash
-npm install
+docker run --name product-db \
+  -e POSTGRES_USER=postgres \
+  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_DB=product-page \
+  -p 5433:5432 \
+  -d postgres:16
 ```
 
-## 2. Environment Variables
+### 2. Install dependencies
+
+The project uses pnpm as package manager:
 
 ```bash
-cp .env.example .env
+pnpm install
+```
+
+### 3. Environment Variables
+
+Create/update the .env file in the project root and ensure it contains:
+
+```bash
+DATABASE_URL="postgresql://postgres:postgres@localhost:5433/product-page?schema=public"
 ```
 
 Ensure database configuration is correct.
 
-## 3. Start Backend Infrastructure
+### 4. Prisma migrations & seed (dev database)
+
+From the Product Page app:
 
 ```bash
-docker compose -f docker-compose.dev.yml up --build
+cd apps/mips_product_page
+
+pnpm prisma migrate dev
+pnpm prisma db seed
 ```
 
-## 4. Database Migrations
+These commands apply the schema to the dev database and seed initial data.
 
-When modifying `schema.prisma`:
+### 5. API & frontend in development
+
+Still inside apps/mips_product_page:
+
+API (terminal 1):
+```bash
+pnpm run dev:api
+```
+
+Frontend (terminal 2):
+```bash
+pnpm run dev
+```
+
+The API and frontend will run concurrently in dev mode.
+
+### 6. OpenAPI / Swagger (dev tooling)
+
+To visualise the openapi.yaml locally with Swagger UI:
 
 ```bash
-npx prisma migrate dev --name <description>
-npx prisma generate
+docker run -p 8080:8080 \
+  -e SWAGGER_JSON=/openapi.yaml \
+  -v ${PWD}/openapi.yaml:/openapi.yaml \
+  swaggerapi/swagger-ui
 ```
 
-## 5. Running Applications
+Then open in the browser:
+```bash
+http://localhost:8080
+```
 
-Run the full system:
+### 7. Tests (dev)
+
+The project includes unit/integration tests and Cypress tests:
 
 ```bash
-npm run dev
+pnpm test      # unit/integration tests
+pnpm cy:open   # open Cypress UI
 ```
 
-Or per micro-frontend:
-
+Typical test location:
 ```bash
-npm --prefix apps/mips_host run dev
-npm --prefix apps/mips_product_page run dev
-npm --prefix apps/mips_shopping_cart run dev
+apps/mips_product_page/src/__tests__/
 ```
 
-## 6. Compile / Build
+## Development (Local)
 
-Build everything:
-
-```bash
-npm run build
-```
-
-Build a specific app:
-
-```bash
-npm --prefix apps/mips_product_page run build
-```
-
-## 7. Testing
-
-If tests exist:
-
-```bash
-npm test
-```
-
-Tests typically live under:
-
-```
-<app>/__tests__/
-```
+TODO
 
 ---
 
@@ -230,23 +253,63 @@ Tests typically live under:
 
 ## OpenAPI & Swagger
 
-Backend APIs must be documented using **OpenAPI 3**.
+All backend API specifications are documented using OpenAPI 3.0.
 
-Documentation lives in:
+The API contract lives in:
 
+```bash
+openapi.yaml
 ```
-docs/api/openapi.yaml
+
+This file defines all endpoints used by the Product Page, including:
+- product listing
+- product details
+- product recommendations
+
+It specifies the following for each endpoint:
+- route path
+- HTTP method
+- request parameters
+- request body (if applicable)
+- response schemas
+- data types
+- example responses
+- error codes
+
+## Viewing the API Documentation (Swagger UI)
+
+You can view the OpenAPI specification using Swagger UI.
+
+### Option 1 — Local Swagger UI (Docker)
+
+Run:
+
+```bash
+docker run -p 8080:8080 -e SWAGGER_JSON=/openapi.yaml -v ${PWD}/openapi.yaml:/openapi.yaml swaggerapi/swagger-ui
 ```
 
+Then open in a browser:
 
-### Example OpenAPI Snippet
+```bash
+http://localhost:8080
+```
 
-```yaml
+### Option 2 — Online Swagger Editor
+
+1. Go to: https://editor.swagger.io  
+2. Paste or import the content of "openapi.yaml"
+
+Both options render the full interactive API documentation.
+
+## Example OpenAPI Snippet
+
 paths:
   /api/products/{id}:
     get:
       summary: Get product by ID
-```
+      responses:
+        '200':
+          description: Successful response
 
 ---
 
