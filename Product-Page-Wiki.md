@@ -212,10 +212,6 @@ pnpm run dev
 ```
 
 #### Jumpseller API (terminal 3):
-```bash
-cd apps/mips_backend
-pnpm install
-```
 Create an .env file in mips_backend:
 ```bash
 JUMPSELLER_LOGIN= _(request jumpseller login to head teacher)_
@@ -223,7 +219,10 @@ JUMPSELLER_TOKEN= _(request jumpseller token to head teacher)_
 JUMPSELLER_SHOP_URL=made-in-portugal.jumpseller.com
 PORT=3002
 ```
+
 ```bash
+cd apps/mips_backend
+pnpm install
 pnpm run dev 
 ```
 
