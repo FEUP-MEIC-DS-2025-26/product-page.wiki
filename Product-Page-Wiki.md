@@ -283,6 +283,16 @@ npx prisma migrate dev
 
 ---
 
+# Sprint 1 Retrospective:
+
+During this sprint, we achieved several positive outcomes: Jumpseller became fully operational, we successfully migrated the frontend to React, built pipelines, carried out tests, and completed the deployment.
+
+Nevertheless, there were aspects that could have gone better. The information regarding Jumpseller was not publicly available, which meant we had to rely on another group and this caused delays. Furthermore, we only gained access to the assessment parameters very close to the end of the sprint, as they were not communicated during lectures or practical sessions, and we only noticed their publication on Moodle at the last minute.
+
+For the next sprint, it will be essential to ask the lecturers to align their expectations with us more clearly, in order to avoid delays and ensure greater transparency and efficiency in teamwork.
+
+---
+
 # Maintaining This Documentation
 
 To keep this wiki accurate:
@@ -293,3 +303,4 @@ To keep this wiki accurate:
 - New developers must be able to onboard using this page alone.
 
 ---
+
