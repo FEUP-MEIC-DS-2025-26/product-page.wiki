@@ -189,10 +189,10 @@ Ensure database configuration is correct.
 From the Product Page app:
 
 ```bash
-cd apps/mips_product_page
-
 pnpm prisma migrate dev
 pnpm prisma db seed
+
+cd apps/mips_product_page
 ```
 
 These commands apply the schema to the dev database and seed initial data.
@@ -201,14 +201,30 @@ These commands apply the schema to the dev database and seed initial data.
 
 Still inside apps/mips_product_page:
 
-API (terminal 1):
+#### Database API (terminal 1):
 ```bash
 pnpm run dev:api
 ```
 
-Frontend (terminal 2):
+#### Frontend (terminal 2):
 ```bash
 pnpm run dev
+```
+
+#### Jumpseller API (terminal 3):
+```bash
+cd apps/mips_backend
+pnpm install
+```
+Create an .env file in mips_backend:
+```bash
+JUMPSELLER_LOGIN= _(request jumpseller login to head teacher)_
+JUMPSELLER_TOKEN= _(request jumpseller token to head teacher)_
+JUMPSELLER_SHOP_URL=made-in-portugal.jumpseller.com
+PORT=3002
+```
+```bash
+pnpm run dev 
 ```
 
 The API and frontend will run concurrently in dev mode.
@@ -243,7 +259,7 @@ Typical test location:
 apps/mips_product_page/src/__tests__/
 ```
 
-## Development (Local)
+## Development (Produção)
 
 TODO
 
