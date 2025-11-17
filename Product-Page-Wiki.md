@@ -117,16 +117,17 @@ This documentation must always reflect the current state of the system.
 
 ```
 apps/
-  mips_backend/
-    src/
-  mips_host/
-  mips_product_page/
-    src/
-      api/
-      components/
-  mips_shopping_cart/
+├─ mips_backend/
+│  └─ src/
+├─ mips_host/
+├─ mips_product_page/
+│  └─ src/
+│     ├─ api/
+│     └─ components/
+├─ mips_shopping_cart/
 cypress/
 prisma/
+
 ```
 
 ## Module Federation Architecture
