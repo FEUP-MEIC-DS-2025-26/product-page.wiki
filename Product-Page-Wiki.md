@@ -121,7 +121,6 @@ apps/
   mips_host
   mips_product_page
   mips_shopping_cart
-  web
 prisma/
 docker-compose.yml
 docker-compose.dev.yml
