@@ -117,14 +117,16 @@ This documentation must always reflect the current state of the system.
 
 ```
 apps/
-  mips_backend
-  mips_host
-  mips_product_page
-  mips_shopping_cart
+  mips_backend/
+    src/
+  mips_host/
+  mips_product_page/
+    src/
+      api/
+      components/
+  mips_shopping_cart/
+cypress/
 prisma/
-docker-compose.yml
-docker-compose.dev.yml
-package.json
 ```
 
 ## Module Federation Architecture
