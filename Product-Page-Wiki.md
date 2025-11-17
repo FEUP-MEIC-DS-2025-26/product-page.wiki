@@ -117,6 +117,7 @@ This documentation must always reflect the current state of the system.
 
 ```
 apps/
+  mips_backend
   mips_host
   mips_product_page
   mips_shopping_cart
