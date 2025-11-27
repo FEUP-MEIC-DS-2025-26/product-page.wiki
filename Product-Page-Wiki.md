@@ -7,24 +7,11 @@ It includes an overview of team responsibilities, package management, reproducib
 
 ## Overview
 
-This repository is developed by Class 2 Group 2 focusing on Basic Product Information and Specifications for the Product Page.
-
-### Groups Contributing to This Repository
+This repository is developed by Class 2 Group 2 focusing on Basic Product Information and Specifications for the Product Page, obtained from Jumpseller.
 
 Section | Description
 -- | --
-Basic Product Info & Specs | Product details (name, price, images, technical specs), actions (wishlist, chat with buyer, proceed to buy)
-
----
-
-## Team Section Responsibilities
-
-| Group | Section                                | Description |
-|-------|----------------------------------------|-------------|
-| 1     | Recommendations/Bundling (AI)          | Suggest products and generate bundled offers |
-| 2     | Basic Product Info & Specs             | Product details (name, price, images, technical specs), actions (wishlist, chat with buyer, proceed to buy) |
-| 3     | Edit Page & Customization              | Seller product page editing and customization options |
-| 4     | Product Listing/Browsing               | Product listing pages, search filters, browsing UI |
+Basic Product Info & Specs | Product details (name, price, images, technical specs), dummy actions (wishlist, chat with buyer, proceed to buy)
 
 ---
 
@@ -160,12 +147,12 @@ This guide covers how to run the project in **development** and how to prepare i
 Run a local PostgreSQL instance in Docker:
 
 ```bash
-docker run --name product-db \
+docker run --name t2-postgres \
   -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=postgres \
+  -e POSTGRES_PASSWORD=gyokeres \
   -e POSTGRES_DB=product-page \
-  -p 5433:5432 \
-  -d postgres:16
+  -p 5432:5432 \
+  -d postgres:15
 ```
 
 ### 2. Install dependencies
@@ -181,23 +168,17 @@ pnpm install
 Create/update the .env file in the project root and ensure it contains:
 
 ```bash
-DATABASE_URL="postgresql://postgres:postgres@localhost:5433/product-page?schema=public"
+DATABASE_URL="postgresql://postgres:gyokeres@localhost:5432/product-page"
 ```
 
 Ensure database configuration is correct.
 
 ### 4. Prisma migrations & seed (dev database)
 
-From the Product Page app:
-
+Apply the schema to the dev database:
 ```bash
-pnpm prisma migrate dev
-pnpm prisma db seed
-
-cd apps/mips_product_page
+npx prisma db push --schema=./prisma/schema.prisma
 ```
-
-These commands apply the schema to the dev database and seed initial data.
 
 ### 5. API & frontend in development
 
@@ -205,27 +186,17 @@ Still inside apps/mips_product_page:
 
 #### Database API (terminal 1):
 ```bash
-pnpm run dev:api
+cd apps/mips_backend
+$env:DATABASE_URL="postgresql://postgres:gyokeres@localhost:5432/product-page"
+$env:PORT="3103"
+pnpm dev
 ```
 
 #### Frontend (terminal 2):
 ```bash
-pnpm run dev
-```
-
-#### Jumpseller API (terminal 3):
-Create an .env file in mips_backend:
-```bash
-JUMPSELLER_LOGIN= REQUEST JUMPSELLER CREDENTIALS TO HEAD TEACHER
-JUMPSELLER_TOKEN= REQUEST JUMPSELLER CREDENTIALS TO HEAD TEACHER
-JUMPSELLER_SHOP_URL=made-in-portugal.jumpseller.com
-PORT=3002
-```
-And then run:
-```bash
-cd apps/mips_backend
-pnpm install
-pnpm run dev 
+cd apps/mips_product_page
+$env:REACT_APP_API_BASE="http://localhost:3103/api"
+pnpm dev
 ```
 
 The API and frontend will run concurrently in dev mode.
@@ -260,7 +231,7 @@ Typical test location:
 apps/mips_product_page/src/__tests__/
 ```
 
----
+## [DEPLOYMENT LINK](https://t2-web-1063861730054.europe-west1.run.app/)
 
 # APIs, Formats & Protocols
 
