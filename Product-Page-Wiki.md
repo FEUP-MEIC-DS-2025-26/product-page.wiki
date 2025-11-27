@@ -7,14 +7,13 @@ It includes an overview of team responsibilities, package management, reproducib
 
 ## Overview
 
-This project is developed collaboratively by multiple groups focusing on different sections of the Product Page.
+This repository is developed by Class 2 Group 2 focusing on Basic Product Information and Specifications for the Product Page.
 
 ### Groups Contributing to This Repository
 
-- **Class 2 Group 1:** AI-Powered Recommendations/Bundling  
-- **Class 2 Group 2:** Basic Product Information and Specifications  
-- **Class 2 Group 3:** Edit Product Page & Product Customization  
-- **Class 2 Group 4:** Product Listing and Browsing  
+Section | Description
+-- | --
+Basic Product Info & Specs | Product details (name, price, images, technical specs), actions (wishlist, chat with buyer, proceed to buy)
 
 ---
 
