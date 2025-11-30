@@ -342,6 +342,18 @@ For the next sprint, it will be essential to ask the lecturers to align their ex
 
 ---
 
+# Sprint 2 Retrospective (Team 2)
+
+We started by reviewing the infrastructure documentation at https://github.com/FEUP-MEIC-DS-2025-26/madeinportugal.store/wiki/Infrastructure#how-to-integrate to identify the repositories included in the new infrastructure.
+
+First, we updated the gateway in routes.json to connect our deployment with the main site (https://github.com/FEUP-MEIC-DS-2025-26/MIPS-Gateway-Routes/blob/main/routes.json). Then, we cloned the frontend repository (https://github.com/FEUP-MEIC-DS-2025-26/MIPS-Frontend-Host-Module-Federation) and created the feat/product-page branch to add our frontend, as seen in the commit history (https://github.com/FEUP-MEIC-DS-2025-26/MIPS-Frontend-Host-Module-Federation/commits/feat/product-page/).
+
+Afterward, we proceeded with setting up the Pub/Sub and integrating the reviews microservice.
+
+However, all of these tasks were completed with some difficulty and frustration. We faced communication issues and a lack of clarity regarding some details on how the integration with the main website was going to proceed. Additionally, we encountered general setbacks, such as the GitHub Actions outage and unexpected modifications to the dummy products in the Jumpseller database.
+
+---
+
 # Maintaining This Documentation
 
 To keep this wiki accurate:
