@@ -352,6 +352,8 @@ Afterward, we proceeded with setting up the Pub/Sub and integrating the reviews 
 
 However, all of these tasks were completed with some difficulty and frustration. We faced communication issues and a lack of clarity regarding some details on how the integration with the main website was going to proceed. Additionally, we encountered general setbacks, such as the GitHub Actions outage and unexpected modifications to the dummy products in the Jumpseller database.
 
+For the next step, more integrations with more microservices are expected.
+
 ---
 
 # Maintaining This Documentation
