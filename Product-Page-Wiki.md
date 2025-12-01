@@ -29,33 +29,27 @@ Basic Product Info & Specs | Product details (name, price, images, technical spe
 
 # Technical Stack
 
-- **Frontend:** React (with Next.js for monorepo structure)  
-- **Micro-Frontend Architecture:** Module Federation  
-- **Database:** PostgreSQL (Dockerized)  
-- **ORM:** Prisma  
-- **API Integration:** Jumpseller API  
-- **Package Manager:** npm  
-- **Containers:** Docker, docker-compose  
+- **Frontend:** React (with Rsbuild for performance)
+- **Micro-Frontend Architecture:** Module Federation (Rsbuild Plugin)
+- **Database:** PostgreSQL (Dockerized)
+- **ORM:** Prisma
+- **API Integration:** Jumpseller API
+- **Observability:** OpenTelemetry (Jaeger for visualization)
+- **Package Manager:** pnpm
+- **Containers:** Docker, docker-compose
 
 ---
 
 # Libraries & Package Managers
 
-The organization supports different package managers—**npm, ivy, pip, composer**—but **this repository currently uses only npm**.
+### pnpm (JavaScript / Node.js)
 
-### npm (JavaScript / Node.js)
-
-Used by all micro-frontends and backend systems.
+Used by all micro-frontends and backend systems within the monorepo structure.
 
 Key libraries:
-
-- React  
-- React-DOM  
-- React Router  
-- @mui/material  
-- @mui/icons-material  
-- @module-federation/rsbuild-plugin  
-- Backend: Next.js, Prisma  
+- **Frontend**: React, React-DOM, @mui/material, @module-federation/rsbuild-plugin
+- **Backend**: Next.js, Express, Prisma
+- **Observability**: @opentelemetry/sdk-node, @opentelemetry/sdk-trace-web
 
 ---
 
@@ -66,11 +60,12 @@ The project relies on containerized tooling to ensure identical setups for all d
 ## Docker & Docker Compose
 
 Two compose files exist:
+- docker-compose.dev.yml — Local development (Hot Reload, Debugging, Telemetry).
+- docker-compose.yml — Production preview (Static builds, optimized images).
 
-- `docker-compose.dev.yml` — local development (recommended)  
-- `docker-compose.yml` — production-like test environment  
+### Start development environment (Recommended)
 
-### Start development environment
+This starts the Database, Redis, Backend, Frontend (with HMR) and Jaeger.
 
 ```bash
 docker compose -f docker-compose.dev.yml up --build
@@ -102,37 +97,39 @@ This documentation must always reflect the current state of the system.
 ## Monorepo Structure
 
 ```
-apps/
-├─ mips_backend/
-│  └─ src/
-├─ mips_host/
-├─ mips_product_page/
-│  └─ src/
-│     ├─ api/
-│     └─ components/
-├─ mips_shopping_cart/
-cypress/
-prisma/
+/
+├─ apps/
+│  ├─ mips_backend/       # Express API
+│  │  └─ src/
+│  ├─ mips_product_page/  # React Micro-Frontend (Remote)
+│  │  └─ src/
+│  │     ├─ api/
+│  │     └─ components/
+│  └─ mips_host/          # Container App (Host)
+├─ cypress/
+├─ prisma/                # Shared Database Schema
+├─ docker-compose.dev.yml
+└─ docker-compose.yml
 
 ```
 
-## Module Federation Architecture
+# Module Federation Architecture
 
-- Each micro-frontend builds independently and exposes modules.  
-- `mips_host` loads MFEs dynamically at runtime.  
-- Shared libraries (React, React-DOM, MUI) must use identical versions across all apps.  
-- Remotes should fail gracefully without breaking the host.
+- Each micro-frontend builds independently and exposes modules.
+- `mips_product_page` acts as a Remote.
+- Shared libraries (React, React-DOM, MUI) use singleton versions to avoid conflicts.
+- `publicPath: 'auto'` is configured to ensure assets load correctly in production environments.
 
-## Architecture Maintenance Policy
+## Observability & Telemetry
+The project uses OpenTelemetry to trace requests across the Frontend and Backend.
+- **Collector**: Jaeger (running in Docker)
+- **Trace Propagation**: W3C Trace Context (headers are automatically injected in fetch requests).
 
-The **Technical Vision** section must be updated whenever:
-
-- Micro-frontend communication changes  
-- Shared dependency versions change  
-- Architectural boundaries shift  
-- A new app/module is added  
-
-PRs must include label: **architecture-update**.
+### How to view Traces
+1. Ensure `docker-compose.dev.yml` is running.
+2. Generate traffic by navigating in the Frontend (http://localhost:3001).
+3. Open Jaeger UI at http://localhost:16686.
+4. Select `mips_product_page` or `mips_backend` in the "Service" dropdown and click "Find Traces".
 
 ---
 
