@@ -228,7 +228,10 @@ Typical test location:
 apps/mips_product_page/src/__tests__/
 ```
 
-## [DEPLOYMENT LINK](https://t2-web-1063861730054.europe-west1.run.app/)
+## [DEPLOYMENT FRONTEND LINK](https://t2-web-1063861730054.europe-west1.run.app/)
+## [DEPLOYMENT API LINK](https://t2-api-34ootpkhva-ew.a.run.app/api/products/jumpseller/32863784)
+## [MIPS FRONTEND LINK](https://microfrontend-host-1054126107932.europe-west1.run.app/product/32863784)
+## [MIPS API LINK](https://api.madeinportugal.store/api/products/jumpseller/32863784)
 
 # APIs, Formats & Protocols
 
