@@ -353,6 +353,8 @@ However, all of these tasks were completed with some difficulty and frustration.
 
 For the next step, more integrations with more microservices are expected.
 
+---
+
 # Sprint 3 Retrospective (Team 2)
 
 In this sprint we added more test coverage, implemented dark/light mode, and got the reviews' average indicator operational. The História field now fetches its content correctly, and we created a fallback mockup for the page for products not found. The split-screen UI was developed, and we successfully integrated various microservices from other teams like the wishlist, product reporting, bundle recommendations, and user authentication.
